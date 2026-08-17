@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Instructor Dashboard</title>
+</head>
+
+<body>
+    <% if (error) { %>
+        <div style="color:red;"><%= error %></div>
+    <% } %>
+
+    <% if (warning) { %>
+        <div style="color:orange;"><%= warning %></div>
+    <% } %>
+
+    <% if (success) { %>
+        <div style="color:green;"><%= success %></div>
+    <% } %>
+    
+    <h1>Instructor Dashboard</h1>
+    <a href="/logout">Logout</a>
+
+    <hr>
+
+    <!-- TODO: Display Courses Taught by Instructor -->
+    <!-- Link to Course Details page (/instructor/course/:id) -->
+    <h2>My Courses</h2>
+            <table border="1">
+                <tr>
+                    <th>Course ID</th>
+                    <th>Name</th>
+                    <th>Credits</th>
+                    <th>Slot</th>
+                    <th>Action</th>
+                </tr>
+
+                <% courses.forEach(course => { %>
+                    <tr>
+                        <td><%= course.course_id %></td>
+                        <td><%= course.course_name %></td>
+                        <td><%= course.credits %></td>
+                        <td><%= course.slot %></td>
+                        <td>
+                            <a href="/instructor/course/<%= course.course_id %>">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </table>
+</body>
+
+</html>
